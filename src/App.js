@@ -14,17 +14,14 @@ export default function Main() {
     setInputValue(value);
   }
 
-  const onParseFunc = (e, splitFunc, convertFunc) => {
-    let splitResult = splitFunc(e);
-    let convertResult = convertFunc(splitResult);
-    setConvertedValue(convertResult);
+  const onParseFunc = (e) => {
+    setConvertedValue(e);
   }
 
   const onCalculateFunc = (e, calucalateFunc) => {
     let result = calucalateFunc(e);
     setTotalResult(result);
   }
-
 
   return (
     <>

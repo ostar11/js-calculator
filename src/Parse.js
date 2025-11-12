@@ -6,13 +6,17 @@ function convert(numbers) {
 }
 
 export default function Parse({ numbers, parseFunc }) {
-    // const splitNumbers = split(numbers);
-    // const parsedNumbers = convert(splitNumbers);
+    
+    const parseFunction = (numbers, callback) => {
+        let splittedNumbers = split(numbers);
+        let convertedNumbers = convert(splittedNumbers);
+        callback(convertedNumbers);
+    };
 
     return (
         <>
             <h1>변환</h1>
-            <button type="submit" onClick={() => parseFunc(numbers, split, convert)}>변환</button>
+            <button type="button" onClick={() => parseFunction(numbers, parseFunc)}>변환</button>
         </>
     );
 }
