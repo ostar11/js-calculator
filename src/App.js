@@ -9,9 +9,7 @@ export default function Main() {
   const [totalResult, setTotalResult] = useState("");
 
   const onSubmitFunc = (e) => {
-    e.preventDefault();
-    const value = document.getElementById("textInput").value;
-    setInputValue(value);
+    setInputValue(e);
   }
 
   const onParseFunc = (e) => {
@@ -28,7 +26,10 @@ export default function Main() {
       <Input onSubmit={onSubmitFunc} />
       <p>입력값: {inputValue}</p>
       <Parse numbers={inputValue} parseFunc={onParseFunc}/>
-      <p>변환값: {convertedValue}</p>
+      <p>변환값:
+        {convertedValue.map((value, index) => (
+          <span key={index}>{value} </span>
+      ))}</p>
       <Caluclate numberArray={convertedValue} calcaulateFunc={onCalculateFunc}/>
       <p>최종 결과: {totalResult}</p>
     </>
