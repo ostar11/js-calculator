@@ -70,29 +70,41 @@ export default function RaceController({ cars, round }) {
         });
     };
 
+    function RoundResult() {
+        return <>
+            <h3>경기 진행 정보</h3>
+            <p>라운드 {currentRound} / {round} 진행중</p>
+            {currentRoundResult && currentRoundResult.result.map((rs) => 
+                <li key={rs.entryNumber}>{rs.entryNumber} 의 위치는 {rs.score}</li>
+            )}
+        </>;
+    }
+
+    function FinalResult() {
+        return <>
+            <h3>경기 결과</h3>
+            {totalResult && totalResult.map((tr) => (
+                <div key={tr.roundNumber}>
+                    {tr.roundNumber} 라운드
+                    <div>
+                        {tr.result.map((rs) => (
+                            <li key={rs.entryNumber}>
+                                {rs.entryNumber}번 참가자 - {rs.score}점
+                            </li>
+                        )
+                        )}
+                    </div>
+                </div>
+            ))}
+        </>;
+    }
+
     return (
         <>
         <button type="button" onClick={startRace}>게임 시작</button>
-        <h3>경기 진행 정보</h3>
-
-        <p>라운드 {currentRound} / {round} 진행중</p>
-        {currentRoundResult && currentRoundResult.result.map((rs) => 
-            <li key={rs.entryNumber}>{rs.entryNumber} 의 위치는 {rs.score}</li>
-        )}
-        <h3>경기 결과</h3>
-        {totalResult && totalResult.map((tr) => (
-            <div key={tr.roundNumber}>
-                {tr.roundNumber} 라운드
-                <div>
-                    {tr.result.map((rs) => (
-                        <li key={rs.entryNumber}>
-                            {rs.entryNumber}번 참가자 - {rs.score}점
-                        </li>
-                    )
-                    )}
-                </div>
-            </div>
-        ))}
+        {/* <h3>경기 진행 정보</h3> */}
+        <RoundResult />
+        <FinalResult />
         </>
     );
     
