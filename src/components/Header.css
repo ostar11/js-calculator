@@ -3,12 +3,34 @@
     align-items: center;
     padding: 20px 0px;
     border-bottom: 1px solid rgb(226,226,226);
+    justify-content: space-between;
 }
 
-.Header > div {
+.Header > h3 {
+    width: 20%;
+    font-size: 25px;
+    margin: 0 20px;
+}
+
+.Header > section {
     display: flex;
     font-size: 25px;
     margin: 10px;
     justify-content: center;
+    align-items: center;
     cursor: pointer;
+}
+
+.Header .Header_category_section {
+    flex: 1;
+    justify-content: center;
+    display: flex;
+    gap: 10px;
+}
+
+.Header .Header_auth_section {
+    width: 20%;
+    justify-content: flex-end;
+    display: flex;
+    gap: 10px;
 }

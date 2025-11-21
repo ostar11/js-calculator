@@ -40,7 +40,6 @@ export default function LottoGame() {
         let copiedNumbers = [...numbers];
         copiedNumbers[index] = inputNumber;
         setNumbers(copiedNumbers);
-
     }
 
     const calculateResult = () => {

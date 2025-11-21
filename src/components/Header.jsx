@@ -1,18 +1,27 @@
 import "./Header.css";
+import Button from "./../components/util/Button";
+import { useNavigate } from "react-router-dom";
 
-const Header = ({ onSelectGame }) => {
+const Header = () => {
+  const nav = useNavigate();
 
-
-
-  return (
-    <header>
+    return (
       <div className="Header">
-        <div onClick={() => onSelectGame("calculate")}>계산기 게임</div>
-        <div onClick={() => onSelectGame("race")}>경주 게임</div>
-        <div onClick={() => onSelectGame("lotto")}>로또 게임</div>
+        <h3>우테코 커뮤니티</h3>
+        <section className="Header_category_section">
+            <Button onClick={() => nav("/discuss")} text={"토론하기"} type={"general"}></Button>
+            <Button onClick={() => nav("/mission")} text={"미션"} type={"general"}></Button>
+            <Button text={"검색"} type={"general"}></Button>
+        </section>
+        
+        <section className="Header_auth_section">
+            <Button onClick={() => nav("/login")} text={"로그인"} type={"general"}></Button>
+            <Button onClick={() => nav("/mypage")} text={"내 정보"} type={"general"}></Button>
+        </section>
+
       </div>
-    </header>
-  );
+    );
+
 };
 
 export default Header;

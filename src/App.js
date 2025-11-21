@@ -1,7 +1,11 @@
 import CalculateView from './components/calculatorgame/CalculateView.jsx';
 import Race from "./components/racegame/Race.js";
 import LottoGame from "./components/lottogame/LottoGame.jsx"
+import MissionHeader from "./components/MissionHeader.jsx";
 import Header from "./components/Header.jsx";
+import Discuss from "./pages/Discuss.jsx"
+import Mission from "./pages/Mission.jsx";
+import { Routes, Route } from "react-router-dom";
 
 import { useState } from "react";
 
@@ -32,10 +36,17 @@ export default function Main() {
 
   return (
     <>
-      <Header onSelectGame={selectGame}/>
+      <Header />
+      <Routes>
+        <Route path="/discuss" element={<Discuss />} />
+        <Route path="/mission" element={<Mission />} />
+      </Routes>
+      
+      
+      {/* <MissionHeader onSelectGame={selectGame}/>
       {visible.calculatorVisible && <CalculateView />}
       {visible.raceVisible && <Race />}
-      {visible.lottoVisible && <LottoGame />}
+      {visible.lottoVisible && <LottoGame />} */}
     </>
   );
 }

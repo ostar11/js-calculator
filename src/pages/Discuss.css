@@ -1,0 +1,13 @@
+.DiscussPage {
+    display: flex;
+    padding: 10px 20px;
+    height: 100vh;
+    gap: 20px;
+    border: 1px solid black;
+}
+
+/* .CategorySection {
+    display: block;
+    height: 100px;
+    line-height: 100px;
+} */
