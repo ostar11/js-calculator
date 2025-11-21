@@ -5,6 +5,7 @@ import MissionHeader from "./components/MissionHeader.jsx";
 import Header from "./components/Header.jsx";
 import Discuss from "./pages/Discuss.jsx"
 import Mission from "./pages/Mission.jsx";
+import PostView from "./pages/PostView.jsx";
 import { Routes, Route } from "react-router-dom";
 
 import { useState } from "react";
@@ -40,6 +41,7 @@ export default function Main() {
       <Routes>
         <Route path="/discuss" element={<Discuss />} />
         <Route path="/mission" element={<Mission />} />
+        <Route path="/post/:id" element={<PostView />} />
       </Routes>
       
       

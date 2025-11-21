@@ -1,8 +1,6 @@
-import { useNavigate } from "react-router-dom";
-
-const PostItem = ({ id, title, content, createdDate, writer}) => {
+const PostItem = ({ id, title, content, createdDate, writer, onClick}) => {
   return (
-    <div className="PostItem">
+    <div className="PostItem" onClick={onClick}>
         <h5>{title}</h5>
         <p>{content}</p>
         <div>

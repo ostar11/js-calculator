@@ -90,7 +90,7 @@ const Discuss = () => {
         <div>
           <Button onClick={() => nav("/post/new")} text={"새 글 쓰기"} type={"general"}/>
         </div>
-        <PostList posts={posts} />
+        <PostList posts={posts} category={category}/>
       </section>
     </div>
   )
