@@ -1,54 +1,131 @@
-import CalculateView from './components/calculatorgame/CalculateView.jsx';
-import Race from "./components/racegame/Race.js";
-import LottoGame from "./components/lottogame/LottoGame.jsx"
-import MissionHeader from "./components/MissionHeader.jsx";
+
 import Header from "./components/Header.jsx";
 import Discuss from "./pages/Discuss.jsx"
 import Mission from "./pages/Mission.jsx";
 import PostView from "./pages/PostView.jsx";
+import PostNew from "./pages/PostNew.jsx";
 import { Routes, Route } from "react-router-dom";
+import { useState, createContext } from "react";
 
-import { useState } from "react";
+const initialPosts = [
+  {
+    postId: 1,
+    title: "스프링 질문",
+    writer: "jjw",
+    createdDate: new Date().getTime(),
+    content: "스프링 내용",
+    category: "BACKEND",
+    comments: [
+      {
+        commentId: 1,
+        commentContent: "댓글 1",
+        commenter: "댓글1 작성자",
+        createdDate: new Date().getTime()
+      },
+      {
+        commentId: 2,
+        commentContent: "댓글 2",
+        commenter: "댓글2 작성자",
+        createdDate: new Date().getTime()
+      }
+    ]
+  },
+  {
+    postId: 2,
+    title: "리액트 질문",
+    writer: "jjw",
+    createdDate: new Date().getTime(),
+    content: "리액트 내용",
+    category: "FRONTEND",
+    comments: [
+      {
+        commentId: 3,
+        commentContent: "댓글 3",
+        commenter: "댓글3 작성자",
+        createdDate: new Date().getTime()
+      },
+      {
+        commentId: 4,
+        commentContent: "댓글 4",
+        commenter: "댓글4 작성자",
+        createdDate: new Date().getTime()
+      }
+    ]
+  },
+];
+
+const categoryList = [
+  {
+    name: "백엔드",
+    value: "BACKEND"
+  },
+  {
+    name: "프론트엔드",
+    value: "FRONTEND"
+  },
+  {
+    name: "모바일",
+    value: "MOBILE"
+  },
+  {
+    name: "인프라",
+    value: "INFRA"
+  },
+  {
+    name: "자바",
+    value: "JAVA"
+  },
+  {
+    name: "코틀린",
+    value: "KOTLIN"
+  },
+  {
+    name: "자바스크립트",
+    value: "JAVASCRIPT"
+  },
+  {
+    name: "기타",
+    value: "ALL"
+  }
+];
+
+export const PostContext = createContext();
 
 export default function Main() {
 
-  const [visible, setVisible] = useState({
-    calculatorVisible: true,
-    raceVisible: false,
-    lottoVisible: false
-  });
+  const [posts, setPosts] = useState(initialPosts);
 
-  const selectGame = (selectedGame) => {
-    switch (selectedGame) {
-      case "calculate":
-        setVisible({calculatorVisible: true, raceVisible: false, lottoVisible: false});
-        break;
-      case "race":
-        setVisible({calculatorVisible: false, raceVisible: true, lottoVisible: false});
-        break;
-      case "lotto":
-        setVisible({calculatorVisible: false, raceVisible: false, lottoVisible: true});
-        break;
-      default:
-        setVisible({calculatorVisible: true, raceVisible: false, lottoVisible: false});
-        break;
-    }
-  };
+  const onCreatePost = (title, content, category, createdDate, writer) => {
+    const newPost = {
+      postId: posts.length + 1,
+      title: title,
+      content: content,
+      category: category,
+      writer: writer,
+      createdDate: createdDate,
+      comments: []
+    };
+    setPosts([newPost, ...posts])
+  }
+
+  
 
   return (
     <>
       <Header />
-      <Routes>
-        <Route path="/discuss" element={<Discuss />} />
-        <Route path="/mission" element={<Mission />} />
-        <Route path="/post/:id" element={<PostView />} />
-      </Routes>
+      <PostContext.Provider value={{posts, categoryList, onCreatePost}} >
+        <Routes>
+          <Route path="/discuss" element={<Discuss />} />
+          <Route path="/mission" element={<Mission />} />
+          <Route path="/post/:id" element={<PostView />} />
+          <Route path="/post/new" element={<PostNew />} />
+          <Route path="/mission" element={<Mission />} />
+        </Routes>
+      </PostContext.Provider>
       
       
-      {/* <MissionHeader onSelectGame={selectGame}/>
-      {visible.calculatorVisible && <CalculateView />}
-      {visible.raceVisible && <Race />}
-      {visible.lottoVisible && <LottoGame />} */}
+      
+
     </>
   );
 }

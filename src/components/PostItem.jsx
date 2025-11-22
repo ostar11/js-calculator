@@ -4,10 +4,9 @@ const PostItem = ({ id, title, content, createdDate, writer, onClick}) => {
         <h5>{title}</h5>
         <p>{content}</p>
         <div>
-            <p>{createdDate}</p>
-            <p>{writer}</p>
+            <p>{new Date(createdDate).toLocaleString()}</p>
+            <p>{`작성자 : ${writer}`}</p>
         </div>
-        
     </div>
   );
 

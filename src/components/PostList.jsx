@@ -8,8 +8,8 @@ const PostList = ({ posts, category }) => {
   return (
     <div className="PostList">
       <h5>{`"${category}" 글`}</h5>
-      {posts.map((item) => (
-      <PostItem key={item.id} onClick={() => nav(`/post/${item.id}`)} {...item} />
+      {posts.map((post) => (
+      <PostItem key={post.postId} onClick={() => nav(`/post/${post.postId}`)} {...post} />
       ))}
     </div>
   );
