@@ -1,5 +1,5 @@
 import "./CategoryMenu.css";
-import Button from "./../components/util/Button";
+import Button from "../util/Button";
 
 const CategoryMenu = ({ onSelect }) => {
 

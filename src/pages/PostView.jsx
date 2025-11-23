@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
-import PostHeader from "./../components/PostHeader";
-import CommentList from "../components/CommentList";
+import PostHeader from "./../components/discuss/PostHeader";
+import CommentList from "../components/discuss/CommentList";
 import Button from "./../components/util/Button";
 import { PostContext } from "./../App";
 import "./PostView.css";

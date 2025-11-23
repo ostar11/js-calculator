@@ -1,8 +1,8 @@
 import { useState, useContext } from "react";
 import {useNavigate } from "react-router-dom";
 import "./Discuss.css";
-import CategoryMenu from "./../components/CategoryMenu.jsx";
-import PostList from "./../components/PostList.jsx";
+import CategoryMenu from "./../components/discuss/CategoryMenu.jsx";
+import PostList from "./../components/discuss/PostList.jsx";
 import Button from "./../components/util/Button.jsx";
 import {PostContext} from "./../App.js";
 
