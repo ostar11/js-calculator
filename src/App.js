@@ -4,6 +4,8 @@ import Discuss from "./pages/Discuss.jsx"
 import Mission from "./pages/Mission.jsx";
 import PostView from "./pages/PostView.jsx";
 import PostNew from "./pages/PostNew.jsx";
+import Login from "./pages/Login.jsx";
+import Join from "./pages/Join.jsx";
 import { Routes, Route } from "react-router-dom";
 import { useState, createContext } from "react";
 
@@ -171,6 +173,8 @@ export default function Main() {
           <Route path="/post/:id" element={<PostView />} />
           <Route path="/post/new" element={<PostNew />} />
           <Route path="/mission" element={<Mission />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/join" element={<Join />} />
         </Routes>
       </PostContext.Provider>
     </>
