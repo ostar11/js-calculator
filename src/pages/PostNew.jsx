@@ -37,9 +37,10 @@ const PostNew = () => {
         <input name="title" value={postInput.title} onChange={onChangeInput} placeholder="제목을 입력해주세요."/>
       </section>
       <section className="content_section">
-        <input name="content" value={postInput.content} onChange={onChangeInput} placeholder="토론 내용을 입력해주세요" />
+        <textarea name="content" value={postInput.content} onChange={onChangeInput} placeholder="토론 내용을 입력해주세요" />
       </section>
       <section className="category_section">
+        <p>카테고리 : </p>
         <select name="category" value={postInput.category} onChange={onChangeInput}>
           {categoryList.map((category) => (
             <option key={category.value} value={category.value}>{category.name}</option>

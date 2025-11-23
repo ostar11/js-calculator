@@ -1,11 +1,38 @@
 .DiscussPage {
     display: flex;
+    flex-direction: column;
+
     gap: 20px;
     padding: 20px;
     margin: 0 auto;
 }
 
-.CategorySection {
+.DiscussPage .trend_section {
+  border: 1px solid #d8d7eb;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background-color: rgb(240, 239, 252);
+}
+
+.DiscussPage .trend_section > h5 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    padding: 0;
+    color: #0A1A2F;
+}
+
+.DiscussPage .trend_section .PostList > h5 {
+    font-size: 14px;
+    margin: 8px 8px;
+}
+
+.DiscussPage .discuss_section {
+    display: flex;
+    gap: 10px;
+}
+
+.DiscussPage .CategorySection {
     width: 150px;
     background-color: #f8f9fc;
     border-right: 1px solid #e1e1e1;
@@ -14,9 +41,13 @@
     padding: 20px;
 }
 
-.PostSection {
+.DiscussPage .PostSection {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+.DiscussPage .PostSection .PostList {
+    gap: 10px;
 }

@@ -52,6 +52,51 @@ const initialPosts = [
       }
     ]
   },
+  {
+    postId: 3,
+    title: "java oop",
+    writer: "jjw",
+    createdDate: new Date().getTime(),
+    content: "solid 원칙을 지키는 방법에 관해",
+    category: "JAVA",
+    comments: []
+  },
+  {
+    postId: 4,
+    title: "jenkins",
+    writer: "jjw",
+    createdDate: new Date().getTime(),
+    content: "젠킨스 파이프라인 문법은 다들 어떻게 작성하시나요?",
+    category: "INFRA",
+    comments: []
+  },
+  {
+    postId: 5,
+    title: "모바일",
+    writer: "jjw",
+    createdDate: new Date().getTime(),
+    content: "모바일 내용",
+    category: "MOBILE",
+    comments: []
+  },
+  {
+    postId: 6,
+    title: "js es6",
+    writer: "jjw",
+    createdDate: new Date().getTime(),
+    content: "함수형 프로그래밍",
+    category: "JAVASCRIPT",
+    comments: []
+  },
+  {
+    postId: 7,
+    title: "java vs kotlin",
+    writer: "jjw",
+    createdDate: new Date().getTime(),
+    content: "kotlin",
+    category: "KOTLIN",
+    comments: []
+  },
 ];
 
 const categoryList = [
@@ -128,10 +173,6 @@ export default function Main() {
           <Route path="/mission" element={<Mission />} />
         </Routes>
       </PostContext.Provider>
-      
-      
-      
-
     </>
   );
 }

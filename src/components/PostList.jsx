@@ -7,7 +7,7 @@ const PostList = ({ posts, category }) => {
   
   return (
     <div className="PostList">
-      <h5>{`"${category}" 글`}</h5>
+      <h5>{`${category}`}</h5>
       <section className="post_section">
         {posts.map((post) => (
           <PostItem 
