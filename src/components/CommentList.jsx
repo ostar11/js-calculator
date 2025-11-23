@@ -1,12 +1,13 @@
+import "./CommentList.css"
 const CommentList = ({comments}) => {
   return (
-    <div>
+    <div className="CommentList">
       {comments.map((comment) => (
-        <li key={comment.commentId}>
-          {comment.commentContent}
-          <p>{comment.commenter}</p>
-          <p>{new Date(comment.createdDate).toLocaleString()}</p>
-        </li>
+        <div className="commentItem" key={comment.commentId}>
+          <p className="commenter">{comment.commenter}</p>
+          <p className="content">{comment.commentContent}</p>
+          <p className="date">{new Date(comment.createdDate).toLocaleString()}</p>
+        </div>
       ))}
     </div>
   )

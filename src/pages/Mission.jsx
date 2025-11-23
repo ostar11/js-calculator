@@ -1,3 +1,4 @@
+import "./Mission.css";
 import { useState } from "react";
 import CalculateView from './../components/calculatorgame/CalculateView.jsx';
 import Race from "./../components/racegame/Race.js";

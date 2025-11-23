@@ -2,14 +2,17 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
 import PostHeader from "./../components/PostHeader";
 import CommentList from "../components/CommentList";
+import Button from "./../components/util/Button";
 import { PostContext } from "./../App";
+import "./PostView.css";
 
 const PostView = () => {
   const params = useParams();
   
   const nav = useNavigate();
-  const { posts } = useContext(PostContext);
+  const { posts, onAddComment } = useContext(PostContext);
   const [post, setPost] = useState(null);
+  const [inputComment, setInputComment] = useState("");
 
   const findPostInfo = (postId) => {
     return posts.find((item) => String(item.postId) === String(postId));
@@ -27,25 +30,58 @@ const PostView = () => {
         nav("/discuss", {replace: true});
     }
     setPost(currentPost);
-  }, [params.id]);
+  }, [params.id, posts]);
 
   if(!post) {
     return <div>문제 발생</div>;
   }
 
+  const onSubmitComment = () => {
+    if (!inputComment.trim()) {
+      return;
+    }
+
+    const newComment = {
+      commentId: post.comments.length + 1,
+      commentContent: inputComment,
+      commenter: "jjw",
+      createdDate: new Date().getTime()
+    };
+
+    setPost({
+      ...post,
+      comment: [...post.comments, newComment]
+    });
+    
+    onAddComment(post.postId, newComment);
+
+    setInputComment("");
+  }
+
   return (
     <div className="PostView">
-      <PostHeader 
-        title={post.title} 
-        writer={post.writer} 
-        createdDate={post.createdDate} 
-      />
-      <div>
+      <div className="button_section">
+        <Button onClick={() => nav(-1)} text={"뒤로가기"} type={"general"}/>
+      </div>
+      
+      <div className="header_section">
+        <PostHeader 
+          title={post.title} 
+          category={post.category}
+          writer={post.writer} 
+          createdDate={post.createdDate} 
+        />
+      </div>
+      
+      <div className="content_section">
         내용 : {post.content}
       </div>
-      <CommentList 
-        comments={post.comments}
-      />
+
+      <div className="comment_section">
+        <CommentList comments={post.comments} />
+        <input value={inputComment} onChange={(e) => setInputComment(e.target.value)}/>
+        <Button onClick={onSubmitComment} value={inputComment} text={"댓글 쓰기"} type={"general"}/>
+      </div>
     </div>
   )
 };

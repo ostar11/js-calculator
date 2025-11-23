@@ -6,10 +6,27 @@
 }
 
 .button_category {
-    background-color: black;
+    background-color: #0A1A2F;
     color: white;
     font-size: 18px;
-    height: 50px;
-    width: 150px;
-    text-align: center;
+    height: 40px;
+    width: 100%;
+    /* text-align: center; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button_header {
+    background-color: transparent;
+    color: white;
+    border: none;
+    font-size: 18px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button_header:hover {
+    background-color: rgb(208, 199, 230)
 }

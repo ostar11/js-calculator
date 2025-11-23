@@ -1,15 +1,22 @@
 .Header {
     display: flex;
     align-items: center;
-    padding: 20px 0px;
+    padding: 10px 20px;
     border-bottom: 1px solid rgb(226,226,226);
     justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #0A1A2F;
 }
 
 .Header > h3 {
     width: 20%;
     font-size: 25px;
-    margin: 0 20px;
+    font-weight: bold;
+    color: white;
+    margin: 0;
+    padding: 0;
 }
 
 .Header > section {

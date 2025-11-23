@@ -1,3 +1,4 @@
+import "./PostNew.css";
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "./../components/util/Button";

@@ -1,0 +1,17 @@
+.PostList {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding : 5px;
+}
+
+.PostList .h5 {
+    margin: 0;
+    font-size: 10px;
+}
+
+.PostList .post_section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

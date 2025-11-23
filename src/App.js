@@ -13,7 +13,7 @@ const initialPosts = [
     title: "스프링 질문",
     writer: "jjw",
     createdDate: new Date().getTime(),
-    content: "스프링 내용",
+    content: "스프링 내용, 스프링 내용, 스프링 내용, 스프링 내용, 스프링 내용, 스프링 내용, 스프링 내용, 스프링 내용, ",
     category: "BACKEND",
     comments: [
       {
@@ -108,12 +108,18 @@ export default function Main() {
     setPosts([newPost, ...posts])
   }
 
-  
+  const onAddComment = (postId, newComment) => {
+    const updatedPosts = posts.map((post) => post.postId===postId
+      ? {...post, comments:  [...post.comments, newComment]}
+      : post
+    );
+    setPosts(updatedPosts);
+  }
 
   return (
     <>
       <Header />
-      <PostContext.Provider value={{posts, categoryList, onCreatePost}} >
+      <PostContext.Provider value={{posts, categoryList, onCreatePost, onAddComment}} >
         <Routes>
           <Route path="/discuss" element={<Discuss />} />
           <Route path="/mission" element={<Mission />} />

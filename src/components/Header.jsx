@@ -9,14 +9,14 @@ const Header = () => {
       <div className="Header">
         <h3>우테코 커뮤니티</h3>
         <section className="Header_category_section">
-            <Button onClick={() => nav("/discuss")} text={"토론하기"} type={"general"}></Button>
-            <Button onClick={() => nav("/mission")} text={"미션"} type={"general"}></Button>
-            <Button text={"검색"} type={"general"}></Button>
+            <Button onClick={() => nav("/discuss")} text={"토론하기"} type={"header"}></Button>
+            <Button onClick={() => nav("/mission")} text={"미션"} type={"header"}></Button>
+            <Button onClick={() => nav("/search")} text={"검색"} type={"header"}></Button>
         </section>
         
         <section className="Header_auth_section">
-            <Button onClick={() => nav("/login")} text={"로그인"} type={"general"}></Button>
-            <Button onClick={() => nav("/mypage")} text={"내 정보"} type={"general"}></Button>
+            <Button onClick={() => nav("/login")} text={"로그인"} type={"header"}></Button>
+            <Button onClick={() => nav("/mypage")} text={"내 정보"} type={"header"}></Button>
         </section>
 
       </div>

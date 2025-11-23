@@ -1,0 +1,47 @@
+.PostView {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    margin: 0px auto;
+    border-radius: 5px;
+}
+
+.PostView .button_section {
+    margin-bottom: 20px;
+}
+
+.PostView .header_section {
+    padding-bottom: 0px;
+    border-bottom: 1px solid #0A1A2F;
+    /* margin-bottom: 20px; */
+    margin: 10px;
+}
+
+.PostView .content_section {
+    font-size: 15px;
+    border-bottom: 1px solid #0A1A2F;
+    padding-bottom: 20px;
+    margin-bottom: 10px;
+}
+
+.PostView .comment_section {
+    /* margin-top: 10px; */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.PostView .comment_section input {
+    padding: 10px;
+    border: 1px solid #0A1A2F;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.PostView .comment_section Button {
+    align-self: flex-end;
+}
+
+
+
