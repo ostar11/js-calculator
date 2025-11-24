@@ -27,6 +27,22 @@
     cursor: pointer;
 }
 
+.button_home {
+    background-color: #0A1A2F;
+    color: white;
+    font-size: 100px;
+    height: 150px;
+    width: 450px;
+    
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+    border-radius: 10px;
+}
+
 .button_header:hover {
     background-color: rgb(208, 199, 230)
 }
