@@ -1,4 +1,4 @@
-
+import Home from "./pages/Home.jsx";
 import Header from "./components/Header.jsx";
 import Discuss from "./pages/Discuss.jsx"
 import Mission from "./pages/Mission.jsx";
@@ -175,6 +175,7 @@ export default function Main() {
           <Route path="/mission" element={<Mission />} />
           <Route path="/login" element={<Login />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/" element={<Home />} />
         </Routes>
       </PostContext.Provider>
     </>
