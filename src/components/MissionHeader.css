@@ -1,0 +1,26 @@
+.MissionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    padding: 10px 12px;
+
+    background-color: #0A1A2F;
+    color: white;
+    border-bottom: 1px solid rgb(226,226,226);    
+}
+
+.MissionHeader > div {
+    flex: 1;
+    text-align: center;
+    font-size: 18px;
+
+    padding: 8px;
+
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.MissionHeader > div:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}

@@ -1,71 +1,147 @@
-# Getting Started with Create React App
+# 우테코 토론 커뮤니티
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+---
+## 소개
+이 프로젝트는 우테코 프리코스 수강생을 위한 토론 커뮤니티 기능과, 진행했던 미션을 되돌아볼 수 있는 기능을 제공하는 웹 애플리케이션입니다. <br>
+사용자는 카테고리별로 토론 글을 작성하고 의견을 공유할 수 있으며, 인기 있는 글도 한눈에 확인할 수 있습니다. 또한 주차별 미션을 간단한 미니게임 형태로 직접 체험해볼 수 있도록 구성했습니다.<br>
+자바스크립트와 리액트를 처음 학습하며 실습용으로 구현한 프로젝트입니다.<br>
 
-## Available Scripts
 
-In the project directory, you can run:
+---
+## 기능 요약
 
-### `npm start`
+### 토론 커뮤니티
+- 카테고리별 글 작성, 조회, 상세 보기 기능 제공 
+- 댓글 작성 및 인기 게시글 확인 기능 지원
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 계산기 미션
+- 문자열 입력, 숫자 배열 변환, 합계 계산 과정 체험 
+- 입력/파싱/연산 흐름을 직접 확인할 수 있는 간단한 로직 게임
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 자동차 경주 미션
+- 참가자 등록, 라운드 설정 후 3초 간격으로 자동 경기 진행 
+- 라운드별 이동 기록 및 최종 결과 조회 기능 제공
 
-### `npm test`
+### 로또 맞추기 미션
+- 랜덤 당첨 번호 생성 
+- 1~45 범위 6개 숫자 입력 및 중복 검증 
+- 맞춘 개수에 따른 등수 확인 및 기회(5회) 제공
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
+## 기능 명세
 
-### `npm run build`
+### 토론장 기능
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| 번호   | 기능명             | 설명                                            | 예외                         |
+| ---- |-----------------|-----------------------------------------------| -------------------------- |
+| F-01 | 토론 커뮤니티 페이지 랜더링 | 전체 토론 페이지를 구성하며 트렌드 글, 카테고리, 게시글 목록을 랜더링      |                            |
+| F-02 | 불타는 글 계산   | 댓글 수, 최신순 기준으로 정렬하여 상위 3개의 게시글을 보여준다.         |                            |
+| F-03 | 카테고리 목록 출력      | 백엔드/프론트엔드/모바일/인프라/자바/자바스크립트/코틀린 카테고리 버튼을 표시한다. |                            |
+| F-04 | 카테고리별 게시글 필터링   | 사용자가 선택한 카테고리에 맞는 게시글만 화면에 보여준다.              | 선택한 카테고리에 해당하는 게시글이 없는 경우  |
+| F-05 | 게시글 목록 표시       | 게시글 제목, 카테고리, 내용 요약, 작성자, 작성시간을 보여준다.         |                            |
+| F-06 | 게시글 클릭 시 이동     | 게시글 클릭 시 게시글 상세페이지로 이동한다.                     | 존재하지 않는 postId인 경우         |
+| F-07 | 새 글 작성 페이지 이동   | “새 글 쓰기” 버튼 클릭 시 게시글 생성 페이지로 이동한다.            |                            |
+| F-08 | 글쓰기 화면 렌더링      | 제목/내용/카테고리 입력 UI를 제공한다.                       |                            |
+| F-09 | 글쓰기 입력 변경       | 제목, 내용, 카테고리 입력 시 상태를 갱신한다.        |                            |
+| F-10 | 게시글 생성          | 새로운 게시글을 추가하고 토론장 페이지로 이동한다.                  | 제목이 비어있을 때<br>내용이 비어있을 때   |
+| F-11 | 게시글 상세 조회       | URL 파라미터 id에 해당하는 게시글을 찾아 화면에 출력한다.           | id가 없을 때<br>존재하지 않는 게시글일 때 |
+| F-12 | 상세 헤더 정보 출력     | 제목, 카테고리, 작성자, 작성시간을 상세 헤더에서 보여준다.            |                            |
+| F-13 | 상세 내용 출력        | 게시글 본문을 화면에 출력한다.                             |                            |
+| F-14 | 댓글 목록 출력        | 댓글 작성자/내용/작성시간을 리스트 형태로 출력한다.                 |                            |
+| F-15 | 댓글 입력 변경        | 댓글 입력창에서 입력 상태를 관리한다.                         |                            |
+| F-16 | 댓글 작성           | 댓글 내용이 비어있지 않을 경우 새 댓글을 추가하고 UI에 반영한다.        | 댓글 내용이 비어있을 때              |
+| F-17 | 상세 페이지에서 뒤로가기   | 뒤로 가기 버튼 클릭 시 이전 페이지로 이동한다.                   |                            |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 계산기 게임
+| 번호   | 기능명          | 설명                                              | 예외                                                    |
+| ---- | ------------ |-------------------------------------------------| ----------------------------------------------------- |
+| F-01 | 게임 선택 UI 렌더링 | Mission 페이지에서 "계산기"가 선택되면 계산기 게임 화면을 보여준다.      |                                                       |
+| F-02 | 숫자 문자열 입력    | 사용자가 문자열 형태(예: `"1,2,3"`)로 숫자를 입력한다.            | 입력이 비어 있을 때<br>숫자가 아닌 문자가 포함될 때<br>`,`로 구분되지 않은 형식일 때 |
+| F-03 | 입력 상태 저장     | 입력된 문자열을 상태에 저장하고 화면에 표시한다.                     |                                                       |
+| F-04 | 숫자 파싱        | 입력 문자열을 정수 배열로 변환한다. | 파싱 결과가 숫자 배열이 아닐 경우                                   |
+| F-05 | 변환된 배열 출력    | 변환된 숫자 배열을 화면에 출력한다.                  |                                                       |
+| F-06 | 합계 계산        | 변환된 배열의 요소를 모두 더해 최종 합계를 구한다.                   | 배열이 비어 있을 때                                           |
+| F-07 | 결과 출력        | 계산된 최종 합계를 화면에 표시한다.                            |                                                       |
+| F-08 | 파싱/계산 버튼 처리  | “변환” 버튼과 “합계” 버튼 클릭 이벤트를 처리한다.                  |                                                       |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+### 경주 게임
+| 번호   | 기능명              | 설명                                             | 예외                              |
+| ---- | ---------------- |------------------------------------------------| ------------------------------- |
+| F-01 | 경주 게임 화면 렌더링     | Mission 페이지에서 “race”가 선택되면 자동차 경주 게임 화면을 보여준다. |                                 |
+| F-02 | 자동차 이름 입력        | 사용자가 자동차 이름을 입력하고 “참가자 등록”을 클릭하면 참가자로 추가한다.    | 이름이 비어있을 때                      |
+| F-03 | 참가자 목록 출력        | 현재까지 등록된 모든 참가자를 참가번호와 이름 형식으로 화면에 출력한다.       |                                 |
+| F-04 | 라운드 입력           | 플레이할 총 라운드 수를 입력하고 “라운드 등록” 버튼으로 상태에 저장한다.     | 라운드 값이 숫자가 아닐 때                 |
+| F-05 | 경기 정보 출력         | “총 참가자 수 / 총 라운드 수”를 화면에 표시한다.                 |                                 |
+| F-06 | 게임 시작            | “게임 시작” 버튼 클릭 시 모든 참가자 점수를 0으로 설정하고 게임을 시작한다.  | 참가자가 없을 때<br>라운드 수가 0일 때        |
+| F-07 | 라운드 진행           | 3초 간격으로 라운드가 자동 진행되며 각 참가자는 주사위 결과에 따라 이동 여부가 결정된다. |                                 |
+| F-08 | 이동 조건 처리         | 주사위 값이 4~6이면 이동하고, 그 외에는 정지한다.                 |                                 |
+| F-09 | 현재 라운드 결과 저장     | 라운드가 진행될 때마다 현재 라운드 번호와 각 참가자의 점수를 라운드 별 기록에 저장한다. |                                 |
+| F-10 | 전체 라운드 결과 누적     | 라운드가 끝나면 전체 결과에 기록을 저장한다.     |                                 |
+| F-11 | 경기 종료 처리         | 설정된 라운드 수만큼 진행되면 경기를 종료한다. |                                 |
+| F-12 | 현재 라운드 표시        | “경기 진행 정보” 영역에서 현재 라운드 번호와 각 참가자의 위치를 출력한다. |                                 |
+| F-13 | 전체 경기 결과 표시      | totalResult를 라운드 순서대로 출력하고 모든 참가자의  점수를 보여준다.  |                                 |
+| F-14 | 참가자 및 라운드 데이터 검증 | cars, round 등의 값이 올바르게 설정되었는지 내부적으로 확인한다.      | round가 1 미만일 때<br>cars가 비어 있을 때 |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 로또 번호 맞추기 게임
+| 번호   | 기능명          | 설명                                                                                  | 예외                                       |
+|------| ------------ |-------------------------------------------------------------------------------------|------------------------------------------|
+| F-01 | 로또 게임 화면 렌더링 | Mission 페이지에서 “lotto”가 선택되면 로또 번호 맞추기 게임 화면을 보여준다.                                  |                                          |
+| F-02 | 당첨 번호 생성     | “시작” 버튼 클릭 시 1~45 사이의 랜덤한 6개 번호를 생성한다.                                              | 랜덤 생성 중 중복값 발생 시 재생성                     |
+| F-03 | 당첨 번호 출력     | 당첨 번호가 6개 모두 준비되면 `"당첨번호 생성 완료"` 문구를 출력한다.                                          |                                          |
+| F-04 | 사용자 번호 입력    | 사용자는 1~45 사이 숫자 6개를 입력한다.                                                           | 숫자가 아닌 입력<br/>범위(1~45) 밖 숫자<br/>중복 숫자 입력 |
+| F-05 | 사용자 번호 상태 저장 | numbers 배열에 입력된 숫자를 인덱스별로 저장한다.                                                     |                                          |
+| F-06 | 중복 번호 검증     | 특정 칸에 입력한 숫자가 다른 칸과 겹치면 오류 메시지를 표시한다.                                               | 중복된 숫자를 입력한 경우                           |
+| F-07 | 제출 가능 여부 검증  | numbers 배열에 모두 값이 존재하면 제출 버튼이 활성화된다.                                                | 숫자를 모두 입력하지 않은 경우                        |
+| F-08 | 게임 시작        | 제출 버튼 클릭 시 결과 계산을 수행하고 기회를 1 감소시킨다.                                                 | 기회가 없는 경우                                |
+| F-09 | 결과 계산        | 사용자가 입력한 번호와 당첨 번호를 비교해 맞춘 개수를 계산한다.                                                |                                          |
+| F-10 | 등수 판정        | 맞춘 개수에 따라 결과 메시지를 출력한다.<br/>6개 → 1등<br/>5개 → 2등<br/>4개 → 3등<br/>그 외 → 탈락            |                                          |
+| F-11 | 게임 종료 처리     | 기회가 0이 되면 게임을 종료한다.                                                                 |                                          |
+| F-12 | 포기 기능        | “포기” 버튼 클릭 시 바로 게임을 종료하고 현재 기회를 5로 리셋한다.                                            | 포기 버튼은 시작 상태가 아닐 경우 비활성화                 |
+| F-13 | 당첨 번호 공개     | 게임이 종료되었을 때만 당첨 번호를 화면에 출력한다.                                                       |                                          |
+| F-14 | 다시 하기 기능     | 게임을 처음 상태로 완전히 초기화한다. | 게임 종료가 아니면 버튼 비활성화                       |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# js-calculator
+---
+## 프로젝트 구조
+```
+src
+├── App.js
+├── index.js
+├── components
+│   ├── Header.jsx
+│   ├── MissionHeader.jsx
+│   ├── calculatorgame
+│   │   ├── Input.js
+│   │   ├── Parse.js
+│   │   ├── Calculate.js
+│   │   └── CalculateView.jsx
+│   ├── racegame
+│   │   ├── CarInput.jsx
+│   │   ├── RoundInput.jsx
+│   │   ├── RaceController.jsx
+│   │   ├── Race.js
+│   │   └── CarList.jsx
+│   ├── lottogame
+│   │   ├── LottoGame.jsx
+│   │   ├── LottoInput.jsx
+│   │   ├── WinningNumber.jsx
+│   │   └── GameController.jsx
+│   ├── discuss
+│   │   ├── CategoryMenu.jsx
+│   │   ├── PostList.jsx
+│   │   ├── PostItem.jsx
+│   │   ├── PostHeader.jsx
+│   │   ├── CommentList.jsx
+│   │   └── PostView 구성 요소들
+│   └── util
+│       ├── Button.jsx
+├── pages
+│   ├── Mission.jsx
+│   ├── Discuss.jsx
+│   ├── PostNew.jsx
+│   ├── PostView.jsx
+│   ├── Login.jsx
+│   └── Join.jsx
+└── styles(css)
+```
